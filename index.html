@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shell Demo — Cart & Checkout Microfrontend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #f5f2ec;
+        font-family: 'Manrope', system-ui, sans-serif;
+      }
+      .shell-topbar {
+        background: #1b1c19;
+        color: #f5f2ec;
+        padding: 14px 24px;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+      }
+      .shell-topbar strong {
+        color: #b08d57;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      In production the Shell would load the built bundle by URL, e.g.:
+        <script type="module" src="https://cart-checkout.example.com/checkout-mfe.js"></script>
+      Here (local dev) we import the source directly for hot-reload.
+    -->
+    <div class="shell-topbar">
+      <span>Shell &rarr; <strong>Fashion Marketplace</strong></span>
+      <span>Mounted microfrontend: &lt;checkout-app&gt;</span>
+    </div>
+
+    <checkout-app base-url="/api"></checkout-app>
+
+    <script type="module" src="/src/index.js"></script>
+  </body>
+</html>
