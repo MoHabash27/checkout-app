@@ -9,7 +9,7 @@ export default defineConfig({
     open: true
   },
   build: {
-    outDir: 'dist-demo',
+    outDir: 'dist',
     emptyOutDir: true
   }
 });
