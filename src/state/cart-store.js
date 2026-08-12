@@ -23,22 +23,31 @@ function readInitial() {
 function seedCart() {
   return [
     {
-      id: 'sku-1001',
-      name: 'Wool-Blend Tailored Coat',
-      color: 'Charcoal',
-      size: 'M',
-      price: 249.0,
+      id: 'sku-BP-4402',
+      name: 'Ceramic Brake Pad Set — Front',
+      brand: 'Bosch',
+      partNumber: 'BP-4402-F',
+      price: 64.5,
       qty: 1,
-      image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=300&q=80'
+      image: 'https://images.unsplash.com/photo-1600661653561-629509216228?w=300&q=80'
     },
     {
-      id: 'sku-2044',
-      name: 'Silk Slip Dress',
-      color: 'Bone',
-      size: 'S',
-      price: 129.0,
+      id: 'sku-OF-1187',
+      name: 'Oil Filter, High-Flow',
+      brand: 'Mann-Filter',
+      partNumber: 'OF-1187',
+      price: 12.9,
       qty: 2,
-      image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80'
+      image: 'https://images.unsplash.com/photo-1635784063504-15c80418fdc3?w=300&q=80'
+    },
+    {
+      id: 'sku-HL-9021',
+      name: 'LED Headlight Bulb Kit H7',
+      brand: 'Philips',
+      partNumber: 'HL-9021-H7',
+      price: 38.0,
+      qty: 1,
+      image: 'https://images.unsplash.com/photo-1600661653561-629509216228?w=300&q=80'
     }
   ];
 }

@@ -26,22 +26,31 @@ export class CartView extends LitElement {
 
       .item img {
         width: 84px;
-        height: 100px;
+        height: 84px;
         object-fit: cover;
         border-radius: var(--ck-radius);
         background: var(--ck-line);
+        border: 1px solid var(--ck-line);
       }
 
       .item-name {
         font-family: var(--ck-font-display);
-        font-size: 17px;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
         margin: 0 0 4px 0;
       }
 
       .item-meta {
-        font-size: 13px;
+        font-family: var(--ck-font-mono);
+        font-size: 12px;
         color: var(--ck-muted);
         margin: 0 0 10px 0;
+      }
+
+      .item-meta .brand {
+        color: var(--ck-steel);
+        font-weight: 600;
       }
 
       .qty-row {
@@ -92,8 +101,9 @@ export class CartView extends LitElement {
 
       .line-price {
         text-align: end;
-        font-family: var(--ck-font-display);
-        font-size: 17px;
+        font-family: var(--ck-font-mono);
+        font-size: 16px;
+        font-weight: 600;
         white-space: nowrap;
       }
 
@@ -113,7 +123,8 @@ export class CartView extends LitElement {
       }
 
       .summary .label {
-        font-size: 13px;
+        font-family: var(--ck-font-mono);
+        font-size: 12px;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--ck-ink-soft);
@@ -172,16 +183,16 @@ export class CartView extends LitElement {
   render() {
     if (!this._items.length) {
       return html`
-        <p class="eyebrow">Your Bag</p>
+        <p class="eyebrow">Order Cart</p>
         <h2>Cart</h2>
-        <div class="empty">حقيبتك فارغة حالياً — عودي للتسوّق لإضافة قطع جديدة.</div>
+        <div class="empty">سلتك فارغة حالياً — عُد لتصفح قطع الغيار والإكسسوارات لإضافتها.</div>
       `;
     }
 
     const subtotal = cartStore.subtotal();
 
     return html`
-      <p class="eyebrow">Your Bag</p>
+      <p class="eyebrow">Order Cart</p>
       <h2>Cart</h2>
 
       <div class="list">
@@ -191,7 +202,9 @@ export class CartView extends LitElement {
               <img src=${item.image} alt=${item.name} loading="lazy" />
               <div>
                 <p class="item-name">${item.name}</p>
-                <p class="item-meta">${item.color} · Size ${item.size}</p>
+                <p class="item-meta">
+                  <span class="brand">${item.brand}</span> · P/N ${item.partNumber}
+                </p>
                 <div class="qty-row">
                   <div class="stepper">
                     <button

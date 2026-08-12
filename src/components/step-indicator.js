@@ -2,7 +2,7 @@ import { LitElement, html, css } from 'lit';
 import { tokens } from '../styles/tokens.js';
 
 const STEPS = [
-  { key: 'cart', label: 'Bag' },
+  { key: 'cart', label: 'Cart' },
   { key: 'shipping', label: 'Shipping' },
   { key: 'payment', label: 'Payment' },
   { key: 'confirmation', label: 'Confirmed' }
@@ -30,6 +30,7 @@ export class StepIndicator extends LitElement {
         padding-bottom: var(--ck-space-2);
         border-bottom: 2px solid transparent;
         margin-bottom: -1px;
+        font-family: var(--ck-font-mono);
         font-size: 12px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -41,10 +42,17 @@ export class StepIndicator extends LitElement {
       }
 
       li .dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
+        width: 8px;
+        height: 8px;
         background: var(--ck-line);
+        clip-path: polygon(
+          25% 0%,
+          75% 0%,
+          100% 50%,
+          75% 100%,
+          25% 100%,
+          0% 50%
+        );
       }
 
       li.active {
@@ -54,7 +62,7 @@ export class StepIndicator extends LitElement {
       }
 
       li.active .dot {
-        background: var(--ck-brass);
+        background: var(--ck-accent);
       }
 
       li.done {
@@ -62,7 +70,7 @@ export class StepIndicator extends LitElement {
       }
 
       li.done .dot {
-        background: var(--ck-accent);
+        background: var(--ck-steel);
       }
     `
   ];

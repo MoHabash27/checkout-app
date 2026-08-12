@@ -1,6 +1,6 @@
 # Cart & Checkout Microfrontend
 
-جزء **Cart & Checkout** من مشروع Microfrontend E-commerce (Fashion & Apparel Marketplace).
+جزء **Cart & Checkout** من مشروع Microfrontend E-commerce (Car Parts & Accessories Marketplace).
 مبني بـ **Lit** (lit.dev)، ويُصدَّر كعنصر ويب واحد `<checkout-app>` يستطيع الـ Shell تحميله عبر رابط (URL).
 
 ## المحتوى

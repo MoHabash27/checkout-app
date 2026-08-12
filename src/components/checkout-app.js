@@ -11,9 +11,11 @@ import './step-indicator.js';
 
 /**
  * <checkout-app>
- * The single entry point the Shell mounts. Everything else in this
- * package (cart-view, shipping-step, payment-step, order-confirmation)
- * is an internal implementation detail rendered by this orchestrator.
+ * Cart & Checkout microfrontend for an auto parts & accessories
+ * marketplace. The single entry point the Shell mounts. Everything
+ * else in this package (cart-view, shipping-step, payment-step,
+ * order-confirmation) is an internal implementation detail rendered
+ * by this orchestrator.
  *
  * Attributes:
  *   base-url  — optional API base URL, forwarded to the mock API layer
@@ -41,6 +43,7 @@ export class CheckoutApp extends LitElement {
       .panel {
         background: var(--ck-surface);
         border: 1px solid var(--ck-line);
+        border-top: 3px solid var(--ck-steel);
         padding: var(--ck-space-4);
       }
     `

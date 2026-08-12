@@ -17,30 +17,10 @@ export class OrderConfirmation extends LitElement {
         position: relative;
         background: var(--ck-surface);
         border: 1px solid var(--ck-line);
+        border-top: 4px solid var(--ck-accent);
         padding: var(--ck-space-4);
-        max-width: 420px;
+        max-width: 440px;
         margin: var(--ck-space-3) auto 0;
-      }
-
-      .ticket::before,
-      .ticket::after {
-        content: '';
-        position: absolute;
-        width: 22px;
-        height: 22px;
-        background: var(--ck-bg);
-        border: 1px solid var(--ck-line);
-        border-radius: 50%;
-        top: 50%;
-        transform: translateY(-50%);
-      }
-
-      .ticket::before {
-        left: -12px;
-      }
-
-      .ticket::after {
-        right: -12px;
       }
 
       .perforation {
@@ -50,28 +30,40 @@ export class OrderConfirmation extends LitElement {
 
       .stamp {
         display: inline-block;
-        border: 2px solid var(--ck-accent);
-        color: var(--ck-accent);
+        border: 2px solid var(--ck-steel);
+        color: var(--ck-steel);
         font-family: var(--ck-font-display);
         font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
         font-size: 13px;
         padding: 6px 14px;
-        transform: rotate(-4deg);
+        transform: rotate(-3deg);
         border-radius: var(--ck-radius);
       }
 
       .head {
-        text-align: center;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
         margin-bottom: var(--ck-space-2);
       }
 
+      .head-label {
+        font-family: var(--ck-font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ck-muted);
+        margin: 0 0 6px 0;
+      }
+
       .order-id {
-        font-family: var(--ck-font-display);
-        font-size: 22px;
+        font-family: var(--ck-font-mono);
+        font-size: 20px;
+        font-weight: 600;
         letter-spacing: 0.02em;
-        margin: 10px 0 0 0;
+        margin: 0;
       }
 
       dl {
@@ -83,6 +75,8 @@ export class OrderConfirmation extends LitElement {
       }
 
       dt {
+        font-family: var(--ck-font-mono);
+        font-size: 12px;
         color: var(--ck-muted);
       }
 
@@ -99,9 +93,23 @@ export class OrderConfirmation extends LitElement {
       .line-item {
         display: flex;
         justify-content: space-between;
+        gap: var(--ck-space-2);
         font-size: 13px;
-        padding: 4px 0;
+        padding: 6px 0;
         color: var(--ck-ink-soft);
+      }
+
+      .line-item .part {
+        font-family: var(--ck-font-mono);
+        font-size: 11px;
+        color: var(--ck-muted);
+        display: block;
+      }
+
+      .line-item .price {
+        font-family: var(--ck-font-mono);
+        white-space: nowrap;
+        color: var(--ck-ink);
       }
 
       .total-row {
@@ -113,7 +121,7 @@ export class OrderConfirmation extends LitElement {
 
       .total-row .amount {
         font-family: var(--ck-font-display);
-        font-size: 24px;
+        font-size: 26px;
       }
 
       .footer-note {
@@ -153,8 +161,11 @@ export class OrderConfirmation extends LitElement {
 
       <div class="ticket">
         <div class="head">
-          <span class="stamp">Confirmed</span>
-          <p class="order-id">${this.orderId}</p>
+          <div>
+            <p class="head-label">Work Order</p>
+            <p class="order-id">${this.orderId}</p>
+          </div>
+          <span class="stamp">Approved</span>
         </div>
 
         <div class="perforation"></div>
@@ -163,8 +174,11 @@ export class OrderConfirmation extends LitElement {
           ${this.items.map(
             (item) => html`
               <div class="line-item">
-                <span>${item.name} × ${item.qty}</span>
-                <span>$${(item.price * item.qty).toFixed(2)}</span>
+                <span>
+                  ${item.name} × ${item.qty}
+                  <span class="part">${item.brand} · P/N ${item.partNumber}</span>
+                </span>
+                <span class="price">$${(item.price * item.qty).toFixed(2)}</span>
               </div>
             `
           )}

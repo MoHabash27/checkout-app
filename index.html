@@ -6,28 +6,31 @@
     <title>Shell Demo — Cart & Checkout Microfrontend</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
       html,
       body {
         margin: 0;
-        background: #f5f2ec;
-        font-family: 'Manrope', system-ui, sans-serif;
+        background: #ecead4;
+        background: #eceae4;
+        font-family: 'Inter', system-ui, sans-serif;
       }
       .shell-topbar {
-        background: #1b1c19;
-        color: #f5f2ec;
+        background: #201f1d;
+        color: #eceae4;
         padding: 14px 24px;
-        font-size: 13px;
-        letter-spacing: 0.04em;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 12px;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         display: flex;
         justify-content: space-between;
+        border-bottom: 3px solid #e2571c;
       }
       .shell-topbar strong {
-        color: #b08d57;
+        color: #e2571c;
       }
     </style>
   </head>
@@ -38,7 +41,7 @@
       Here (local dev) we import the source directly for hot-reload.
     -->
     <div class="shell-topbar">
-      <span>Shell &rarr; <strong>Fashion Marketplace</strong></span>
+      <span>Shell &rarr; <strong>AutoParts Marketplace</strong></span>
       <span>Mounted microfrontend: &lt;checkout-app&gt;</span>
     </div>
 

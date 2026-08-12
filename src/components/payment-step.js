@@ -22,11 +22,12 @@ export class PaymentStep extends LitElement {
 
       .badge {
         display: inline-block;
+        font-family: var(--ck-font-mono);
         font-size: 11px;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--ck-brass);
-        border: 1px solid var(--ck-brass);
+        color: var(--ck-steel);
+        border: 1px solid var(--ck-steel);
         border-radius: 999px;
         padding: 3px 10px;
         margin-bottom: var(--ck-space-3);

@@ -1,27 +1,29 @@
 import { css } from 'lit';
 
 /**
- * Design language: "Atelier Ledger" — a boutique fashion-house checkout.
- * Editorial serif headlines, a warm bone background, deep emerald ink
- * for structure, brushed brass for the one accent moment, and every
- * confirmation styled like a garment tag / receipt ticket.
+ * Design language: "Torque Ledger" — a garage work-order aesthetic
+ * for an auto parts & accessories marketplace. Concrete-grey surfaces,
+ * safety-orange as the single hazard-tape accent, steel-blue for
+ * secondary structure, part numbers set in mono type like a real
+ * parts catalog. Confirmations are stamped like a mechanic's work order.
  */
 export const tokens = css`
   :host {
-    --ck-bg: #f5f2ec;
+    --ck-bg: #eceae4;
     --ck-surface: #ffffff;
-    --ck-ink: #1b1c19;
-    --ck-ink-soft: #55564f;
-    --ck-muted: #8a887f;
-    --ck-line: #dfdaca;
-    --ck-accent: #2f4538;
+    --ck-ink: #201f1d;
+    --ck-ink-soft: #57534c;
+    --ck-muted: #8b867c;
+    --ck-line: #d6d1c6;
+    --ck-accent: #e2571c;
     --ck-accent-ink: #ffffff;
-    --ck-brass: #b08d57;
+    --ck-steel: #3c5872;
     --ck-error: #a23b3b;
     --ck-error-bg: #f6e9e7;
 
-    --ck-font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
-    --ck-font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+    --ck-font-display: 'Oswald', 'Arial Narrow', sans-serif;
+    --ck-font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --ck-font-mono: 'IBM Plex Mono', 'Courier New', monospace;
 
     --ck-radius: 2px;
     --ck-space-1: 6px;
@@ -43,12 +45,12 @@ export const tokens = css`
   }
 
   .eyebrow {
-    font-family: var(--ck-font-body);
+    font-family: var(--ck-font-mono);
     font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ck-brass);
+    color: var(--ck-steel);
     margin: 0 0 var(--ck-space-1) 0;
   }
 
@@ -57,7 +59,8 @@ export const tokens = css`
   h3 {
     font-family: var(--ck-font-display);
     font-weight: 600;
-    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
     margin: 0;
     color: var(--ck-ink);
   }
@@ -80,9 +83,10 @@ export const tokens = css`
     background: var(--ck-ink);
     color: #fff;
     padding: 13px 26px;
+    font-family: var(--ck-font-display);
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     border-radius: var(--ck-radius);
     transition: transform 0.15s ease, background 0.15s ease;
@@ -121,9 +125,10 @@ export const tokens = css`
   }
 
   .field label {
-    font-size: 12px;
+    font-family: var(--ck-font-mono);
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
     color: var(--ck-ink-soft);
     text-transform: uppercase;
   }
