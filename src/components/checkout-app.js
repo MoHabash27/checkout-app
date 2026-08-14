@@ -62,6 +62,7 @@ export class CheckoutApp extends LitElement {
     this.addEventListener('checkout-continue', this._onContinue);
     this.addEventListener('checkout-back', this._onBack);
     this.addEventListener('checkout-restart', this._onRestart);
+    window.addEventListener('message', this._onShellMessage);
   }
 
   disconnectedCallback() {
@@ -69,7 +70,34 @@ export class CheckoutApp extends LitElement {
     this.removeEventListener('checkout-continue', this._onContinue);
     this.removeEventListener('checkout-back', this._onBack);
     this.removeEventListener('checkout-restart', this._onRestart);
+    window.removeEventListener('message', this._onShellMessage);
   }
+
+  _onShellMessage = (event) => {
+  const message = event.data;
+
+  if (
+    !message ||
+    message.source !== 'shell' ||
+    message.type !== 'shell:add-to-cart'
+  ) {
+    return;
+  }
+
+  const product = message.detail?.product;
+
+  if (
+    !product ||
+    !product.id ||
+    !product.name ||
+    Number.isNaN(Number(product.price))
+  ) {
+    return;
+  }
+
+  cartStore.addItem(product);
+  this._step = 'cart';
+};
 
   _onContinue = (e) => {
     const { step, shipping, payment } = e.detail;
@@ -98,6 +126,17 @@ export class CheckoutApp extends LitElement {
         })
       );
     }
+
+    if (window.parent !== window) {
+  window.parent.postMessage(
+    {
+      source: 'cart',
+      type: 'cart:order-placed',
+      detail: this._order
+    },
+    '*'
+  );
+}
 
     this._step = step;
     this.scrollIntoView({ behavior: 'smooth', block: 'start' });

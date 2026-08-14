@@ -71,6 +71,34 @@ export const cartStore = {
     listeners.add(fn);
     return () => listeners.delete(fn);
   },
+
+
+
+
+  addItem(product) {
+  const nextItem = {
+    id: String(product.id),
+    name: product.name,
+    brand: product.brand || 'AutoParts',
+    partNumber: product.partNumber || `CAT-${product.id}`,
+    price: Number(product.price),
+    qty: Number(product.quantity) || 1,
+    image: product.image
+  };
+
+  const existingItem = cart.find((item) => item.id === nextItem.id);
+
+  cart = existingItem
+    ? cart.map((item) =>
+        item.id === nextItem.id
+          ? { ...item, qty: item.qty + nextItem.qty }
+          : item
+      )
+    : [...cart, nextItem];
+
+  persist();
+},
+
   updateQty(id, qty) {
     cart = cart
       .map((item) => (item.id === id ? { ...item, qty: Math.max(0, qty) } : item))
