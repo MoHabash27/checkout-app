@@ -58,7 +58,11 @@ export class CheckoutApp extends LitElement {
       this.requestUpdate();
     });
 
-    this._sendCartCountToShell();
+    this._notifyShellReady();
+
+    window.setTimeout(() => {
+      this._notifyShellReady();
+    }, 800);
   }
 
   disconnectedCallback() {
@@ -86,6 +90,20 @@ export class CheckoutApp extends LitElement {
       },
       '*'
     );
+  }
+
+  _notifyShellReady() {
+    if (window.parent === window) return;
+
+    window.parent.postMessage(
+      {
+        source: 'cart',
+        type: 'cart:ready'
+      },
+      '*'
+    );
+
+    this._sendCartCountToShell();
   }
 
   _onShellMessage = (event) => {
@@ -176,11 +194,11 @@ export class CheckoutApp extends LitElement {
       <div class="panel">
         ${this._step === 'cart' ? html`<cart-view></cart-view>` : null}
 
-       ${this._step === 'shipping'
-  ? this._shipping
-    ? html`<shipping-step .value=${this._shipping}></shipping-step>`
-    : html`<shipping-step></shipping-step>`
-  : null}
+        ${this._step === 'shipping'
+          ? this._shipping
+            ? html`<shipping-step .value=${this._shipping}></shipping-step>`
+            : html`<shipping-step></shipping-step>`
+          : null}
 
         ${this._step === 'payment'
           ? html`<payment-step .amount=${cartStore.subtotal()}></payment-step>`
