@@ -14,7 +14,8 @@ export class CheckoutApp extends LitElement {
     baseUrl: { type: String, attribute: 'base-url' },
     _step: { state: true },
     _shipping: { state: true },
-    _order: { state: true }
+    _order: { state: true },
+    _waitingForAuth: { state: true }
   };
 
   static styles = [
@@ -42,6 +43,7 @@ export class CheckoutApp extends LitElement {
     this._step = 'cart';
     this._shipping = null;
     this._order = null;
+    this._waitingForAuth = false;
     this._unsubscribeCart = null;
   }
 
@@ -106,14 +108,54 @@ export class CheckoutApp extends LitElement {
     this._sendCartCountToShell();
   }
 
+  _requestCheckoutAccess() {
+    if (window.parent === window) {
+      this._step = 'shipping';
+      return;
+    }
+
+    if (this._waitingForAuth) return;
+
+    this._waitingForAuth = true;
+
+    window.parent.postMessage(
+      {
+        source: 'cart',
+        type: 'cart:request-checkout-access'
+      },
+      '*'
+    );
+  }
+
   _onShellMessage = (event) => {
     const message = event.data;
 
-    if (
-      !message ||
-      message.source !== 'shell' ||
-      message.type !== 'shell:add-to-cart'
-    ) {
+    if (!message || message.source !== 'shell') {
+      return;
+    }
+
+    if (message.type === 'shell:checkout-auth-status') {
+      this._waitingForAuth = false;
+
+      if (message.detail?.isAuthenticated) {
+        this._step = 'shipping';
+        this.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.alert('Please sign in to continue checkout.');
+
+        window.parent?.postMessage(
+          {
+            source: 'cart',
+            type: 'cart:sign-in-required'
+          },
+          '*'
+        );
+      }
+
+      return;
+    }
+
+    if (message.type !== 'shell:add-to-cart') {
       return;
     }
 
@@ -134,6 +176,11 @@ export class CheckoutApp extends LitElement {
 
   _onContinue = (event) => {
     const { step, shipping, payment } = event.detail;
+
+    if (step === 'shipping') {
+      this._requestCheckoutAccess();
+      return;
+    }
 
     if (step === 'payment') {
       this._shipping = shipping;
